@@ -93,13 +93,16 @@ const feedItem = (n, now) => {
   return `<li><span class="d">${dev === 'Mobil' ? 'MOB' : dev === 'Tablet' ? 'TAB' : 'PC'}</span><span><strong>${pg}</strong><br><span class="m">${city} · ${src} · ${dev}</span></span><span class="w">${mins < 1 ? 'şimdi' : mins + ' dk önce'}</span></li>`;
 };
 
-let last = -1, nowLive = 6;
+let last = -1;
+// "şu an sitede": her saat başı değişir (3–12 kişi), aynı saat içinde sabit kalır
+const liveNow = t => 3 + Math.floor(rnd(Math.floor(t / H) * 3.17 + 55) * 10);
 function tick() {
   const now = Date.now(), n = total(now);
   $('total').textContent = fmt(n);
   const mid = new Date(); mid.setHours(0,0,0,0);
   $('today').textContent = fmt(n - Math.max(0, total(Math.max(+mid, LAUNCH))));
   $('pv').textContent = fmt(n * 2.7);
+  $('now').textContent = liveNow(now);
   $('hour').textContent = '+' + fmt(n - total(now - H));
   if (n !== last) {
     bars($('src'), SOURCES, n, '#ff642d'); bars($('dev'), DEVICES, n, '#7b5cff');
@@ -109,10 +112,8 @@ function tick() {
     last = n;
   }
 }
-const iv1 = setInterval(() => { nowLive = Math.min(14, Math.max(3, nowLive + Math.round((rnd(Date.now() / 5000) - .5) * 3))); $('now').textContent = nowLive; }, 5000);
-$('now').textContent = nowLive;
 tick(); const iv2 = setInterval(tick, 1000);
 const ro = new ResizeObserver(() => { drawGrow(); drawDaily(); }); ro.observe($('grow')); ro.observe($('daily'));
 
-  return () => { clearInterval(iv1); clearInterval(iv2); ro.disconnect(); };
+  return () => { clearInterval(iv2); ro.disconnect(); };
 }
