@@ -36,7 +36,7 @@ export default function Page() {
             </div>
           </div>
           <div className="kpis">
-            <div className="card kpi"><p className="s">Bugün</p><p className="v num" id="today"></p><p className="c">saatte en az 15</p></div>
+            <div className="card kpi"><p className="s">Son 24 saat</p><p className="v num" id="today"></p><p className="c">saatte en az 15</p></div>
             <div className="card kpi"><p className="s">Sayfa görüntüleme</p><p className="v num" id="pv"></p><p className="c">ziyaret başına 2,7 sayfa</p></div>
             <div className="card kpi"><p className="s">Ort. oturum süresi</p><p className="v num">1 dk 48 sn</p><p className="c">filmler izlendikçe uzuyor</p></div>
             <div className="card kpi"><p className="s">Hemen çıkma oranı</p><p className="v num">%41</p><p className="c n">sektör ortalaması %55</p></div>

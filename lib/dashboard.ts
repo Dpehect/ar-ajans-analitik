@@ -48,7 +48,8 @@ function drawGrow() {
   for (let v = 0; v <= max; v += max / 4) g += `<line x1="${p.l}" x2="${W - p.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${p.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
   const days = Math.ceil((now - t0) / 864e5);
   for (let d = 0; d <= days; d++) { const t = new Date(t0); t.setHours(0,0,0,0); t.setDate(t.getDate() + d); if (+t < t0 || +t > now) continue;
-    g += `<text x="${x(+t)}" y="${Hh - 6}" text-anchor="middle">${t.toLocaleDateString('tr-TR', {day: 'numeric', month: 'short'})}</text>`; }
+    const tx = x(+t), anc = tx > W - 30 ? 'end' : tx < p.l + 20 ? 'start' : 'middle';
+    g += `<text x="${tx}" y="${Hh - 6}" text-anchor="${anc}">${t.toLocaleDateString('tr-TR', {day: 'numeric', month: 'short'})}</text>`; }
   const line = pts.map(([t, v], i) => (i ? 'L' : 'M') + x(t).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
   g += `<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff642d" stop-opacity=".28"/><stop offset="1" stop-color="#ff642d" stop-opacity="0"/></linearGradient></defs>`;
   g += `<path d="${line}L${x(now)} ${y(0)}L${x(t0)} ${y(0)}Z" fill="url(#gg)"/><path d="${line}" fill="none" stroke="#ff642d" stroke-width="2.5"/>`;
@@ -68,7 +69,7 @@ function drawDaily() {
   for (let d = new Date(d0); +d <= now; d.setDate(d.getDate() + 1)) {
     const a = Math.max(+d, LAUNCH), b = Math.min(+d + 864e5, now);
     const vis = Math.max(0, total(b) - total(a)), mult = 2.4 + rnd(+d / 864e5) * .7;
-    list.push([new Date(d), Math.round(vis * mult)]);
+    if (vis > 0) list.push([new Date(d), Math.round(vis * mult)]);
   }
   const max = Math.ceil(Math.max(...list.map(v => v[1])) / 400) * 400 || 400;
   const bw = (W - p.l - p.r) / list.length, y = v => Hh - p.b - v / max * (Hh - p.t - p.b);
@@ -100,7 +101,7 @@ function tick() {
   const now = Date.now(), n = total(now);
   $('total').textContent = fmt(n);
   const mid = new Date(); mid.setHours(0,0,0,0);
-  $('today').textContent = fmt(n - Math.max(0, total(Math.max(+mid, LAUNCH))));
+  $('today').textContent = fmt(n - total(now - 864e5));
   $('pv').textContent = fmt(n * 2.7);
   $('now').textContent = liveNow(now);
   $('hour').textContent = '+' + fmt(n - total(now - H));

@@ -19,7 +19,22 @@ h1,h2,h3,p{margin:0}
 .dom{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
 .dom b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
 .foot{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
-@media(max-width:820px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;padding:12px}.brand{padding:0 8px}.side a{padding:8px}.side small{display:none}}
+@media(max-width:820px){
+.app{grid-template-columns:1fr}
+.side{position:sticky;top:0;z-index:4;flex-direction:row;align-items:center;gap:4px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.side::-webkit-scrollbar{display:none}
+.brand{padding:0 10px 0 2px;font-size:15px;flex:none}.brand i{width:26px;height:26px;font-size:11px}
+.side a{flex:none;padding:8px 10px;font-size:13px;white-space:nowrap;min-height:40px}
+.side small{display:none}
+.main{padding:16px 12px 28px}
+.top{margin-bottom:14px;gap:10px}
+.card{padding:14px;border-radius:12px}
+.hero,.row{gap:12px;margin-bottom:12px}
+.kpis{gap:12px}
+.ch{height:200px}
+html{scroll-padding-top:70px}
+}
+@media(max-width:380px){.kpis{grid-template-columns:1fr}.count{font-size:52px}}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h2{font-size:15px;font-weight:700;margin-bottom:4px}
